@@ -1,0 +1,17 @@
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\exception\UserAlreadyExistsException.java
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\exception\UserNotFoundException.java
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\controller\UserManagementController.java
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\model\Subscription.java
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\model\BasicPlan.java
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\model\FreePlan.java
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\Main.java
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\model\User.java
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\model\PremiumPlan.java
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\controller\StreamingController.java
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\service\VideoService.java
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\model\Video.java
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\factory\SubscriptionFactory.java
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\view\StreamingUI.java
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\model\PlanType.java
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\repository\VideoRepository.java
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\repository\UserRepository.java
