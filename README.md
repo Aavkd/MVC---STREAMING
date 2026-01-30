@@ -1,6 +1,6 @@
 # TP5 - Streaming MVC Platform
 
-A robust, console-based video streaming platform implementation in Java, designed to demonstrate Advanced Object-Oriented Programming concepts including the **MVC Architecture**, **Factory Design Pattern**, and **Depedency Injection**.
+A robust, multi-interface video streaming platform implementation in Java. It features both a **Console Interface** (for concept mastery) and a **Modern Web Interface** (Spring Boot + React), demonstrating Advanced Object-Oriented Programming concepts, **MVC Architecture**, **Factory Design Pattern**, and **REST API** integration.
 
 ## 📋 Project Overview
 
@@ -15,24 +15,29 @@ This application simulates a subscription-based streaming service where users ca
 *   **Factory Pattern**: Centralized object creation for subscription plans via `SubscriptionFactory`.
 *   **MVC Architecture**:
     *   **Model**: Business entities (User, Video, Plans) and Logic (Services).
-    *   **View**: Console-based interface (`StreamingUI`) with no business logic.
-    *   **Controller**: Orchestrates data flow between View and Model (`UserManagementController`, `StreamingController`).
+    *   **View**:
+        *   *Console*: `StreamingUI` (Java CLI).
+        *   *Web*: React Frontend (Vite + Tailwind CSS).
+    *   **Controller**:
+        *   *Console*: `UserManagementController`, `StreamingController`.
+        *   *Web*: REST Controllers (Spring Boot).
 *   **Data Persistence**: In-memory repositories simulates a database for Users and Videos.
 *   **Exception Handling**: Custom exceptions for business rules (e.g., `UserAlreadyExistsException`, `UserNotFoundException`).
+*   **Modern UI (Web)**: Glassmorphism design with interactive animations.
 
 ## 🏗 Architecture
 
-The project follows a strict layered architecture:
+The project follows a strict layered architecture, adapted for both environments:
 
 | Layer | Component | Responsibility |
 |-------|-----------|----------------|
-| **View** | `StreamingUI` | Handles user input and displays output. Zero business logic. |
-| **Controller** | `StreamingController` | Orchestrates streaming sessions and video lists. |
-| **Controller** | `UserManagementController` | Manages user lifecycle (create, update plan). |
+| **View (Web)** | `React App` | Modern UI with Tailwind CSS & Glassmorphism. |
+| **View (Console)** | `StreamingUI` | Handles user input and displays output. Zero business logic. |
+| **Controller (Web)** | `RestControllers` | Exposes Business Logic via JSON APIs. |
+| **Controller (Console)** | `StreamingController` | Orchestrates streaming sessions in CLI. |
 | **Service** | `VideoService` | Business logic for video filtering and access control. |
 | **Repository** | `VideoRepository` | Data access for video catalog. |
-| **Repository** | `UserRepository` | Data access for user storage. |
-| **Model** | `User`, `Video`, `Subscription` | Core domain entities. |
+| **Model** | `User`, `Video` | Core domain entities. |
 
 ### Dependency Injection
 Dependencies are injected via constructors (Constructor Injection), ensuring loose coupling and easier testing. The `Main` class acts as the bootstrapper to wire everything together.
@@ -43,6 +48,7 @@ Dependencies are injected via constructors (Constructor Injection), ensuring loo
 
 *   **Java 17** or higher
 *   **Maven** 3.6+
+*   **Node.js 18+** & **npm** (For Web Interface)
 
 ### Installation
 
@@ -59,11 +65,29 @@ Dependencies are injected via constructors (Constructor Injection), ensuring loo
 
 ### Running the Application
 
-To start the console application:
+#### Option 1: Console Application (Legacy)
 
+run the classic console application:
 ```bash
-mvn exec:java -Dexec.mainClass="com.streaming.Main"
+mvn exec:java
 ```
+
+#### Option 2: Web Application (Modern)
+
+**1. Start the Backend (Spring Boot)**
+This exposes the REST API at `http://localhost:8080/api`.
+```bash
+mvn spring-boot:run
+```
+
+**2. Start the Frontend (React)**
+Open a new terminal:
+```bash
+cd frontend
+npm install  # First time only
+npm run dev
+```
+The application will launch at `http://localhost:5173`.
 
 ### Running Tests
 
@@ -95,31 +119,43 @@ Upon launching the application, you will be interacting with the console menu:
 ## 📂 Project Structure
 
 ```
-src/main/java/com/streaming/
-├── controller/
-│   ├── StreamingController.java       # Video & Session orchestration
-│   └── UserManagementController.java  # User CRUD operations
-├── exception/
-│   ├── UserAlreadyExistsException.java
-│   └── UserNotFoundException.java
-├── factory/
-│   └── SubscriptionFactory.java       # Factory for Plan creation
-├── model/
-│   ├── BasicPlan.java
-│   ├── FreePlan.java
-│   ├── PlanType.java                  # Enum: FREE, BASIC, PREMIUM
-│   ├── PremiumPlan.java
-│   ├── Subscription.java              # Interface
-│   ├── User.java
-│   └── Video.java
-├── repository/
-│   ├── UserRepository.java            # In-memory User store
-│   └── VideoRepository.java           # In-memory Video store
-├── service/
-│   └── VideoService.java              # Video access logic
-├── view/
-│   └── StreamingUI.java               # Console User Interface
-└── Main.java                          # Application Entry Point
+TP5/
+├── frontend/                  # React Application (Vite + Tailwind)
+│   ├── src/
+│   │   ├── components/        # UI Components
+│   │   ├── pages/             # Route Pages (Login, Dashboard)
+│   │   └── services/          # API Integration
+│   └── ...
+├── src/main/java/com/streaming/
+│   ├── config/                # Spring Boot Configuration (CORS)
+│   ├── controller/
+│   │   ├── RestUserController.java    # REST API for User
+│   │   ├── RestVideoController.java   # REST API for Video
+│   │   ├── StreamingController.java   # CLI Controller
+│   │   └── UserManagementController.java
+│   ├── exception/
+│   │   ├── UserAlreadyExistsException.java
+│   │   └── UserNotFoundException.java
+│   ├── factory/
+│   │   └── SubscriptionFactory.java   # Factory for Plan creation
+│   ├── model/
+│   │   ├── BasicPlan.java
+│   │   ├── FreePlan.java
+│   │   ├── PlanType.java
+│   │   ├── PremiumPlan.java
+│   │   ├── Subscription.java
+│   │   ├── User.java
+│   │   └── Video.java
+│   ├── repository/
+│   │   ├── UserRepository.java        # In-memory User store
+│   │   └── VideoRepository.java       # In-memory Video store
+│   ├── service/
+│   │   └── VideoService.java          # Video access logic
+│   ├── view/
+│   │   └── StreamingUI.java           # Console User Interface
+│   └── Main.java                      # Console App Entry Point
+├── pom.xml                            # Maven Dependencies
+└── README.md
 ```
 
 ## 🧪 Testing Strategy

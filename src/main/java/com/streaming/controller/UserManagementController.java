@@ -4,6 +4,8 @@ import com.streaming.exception.UserAlreadyExistsException;
 import com.streaming.exception.UserNotFoundException;
 import com.streaming.model.Subscription;
 import com.streaming.model.User;
+import com.streaming.observer.ActivityLogger;
+import com.streaming.observer.EmailNotifier;
 import com.streaming.repository.UserRepository;
 
 import org.springframework.stereotype.Service;
@@ -21,6 +23,11 @@ public class UserManagementController {
             throw new UserAlreadyExistsException("Un utilisateur avec l'ID '" + id + "' existe déjà.");
         }
         User user = new User(id, email, subscription);
+        
+        // Attach default observers (Bonus 1)
+        user.addObserver(new EmailNotifier());
+        user.addObserver(new ActivityLogger());
+        
         userRepository.save(user);
         return user;
     }

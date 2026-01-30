@@ -13,9 +13,12 @@ D:\Documents\Cours POO\TP5\src\main\java\com\streaming\config\WebConfig.java
 D:\Documents\Cours POO\TP5\src\main\java\com\streaming\model\PremiumPlan.java
 D:\Documents\Cours POO\TP5\src\main\java\com\streaming\controller\StreamingController.java
 D:\Documents\Cours POO\TP5\src\main\java\com\streaming\service\VideoService.java
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\observer\EmailNotifier.java
 D:\Documents\Cours POO\TP5\src\main\java\com\streaming\model\Video.java
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\observer\PlanObserver.java
 D:\Documents\Cours POO\TP5\src\main\java\com\streaming\factory\SubscriptionFactory.java
 D:\Documents\Cours POO\TP5\src\main\java\com\streaming\view\StreamingUI.java
 D:\Documents\Cours POO\TP5\src\main\java\com\streaming\model\PlanType.java
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\observer\ActivityLogger.java
 D:\Documents\Cours POO\TP5\src\main\java\com\streaming\repository\VideoRepository.java
 D:\Documents\Cours POO\TP5\src\main\java\com\streaming\repository\UserRepository.java

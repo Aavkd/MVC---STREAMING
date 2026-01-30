@@ -493,10 +493,86 @@ Expected: All 9 tests pass (7 required + 2 bonus factory tests)
 ## Bonus Tasks (Optional)
 
 ### Bonus 1: Observer Pattern
-- Create `PlanChangeObserver` interface
-- Implement notification system when plan changes
-- Observers: `EmailNotifier`, `LoggerObserver`
+**Goal:** Implement a notification system when a user changes their plan using the Observer Pattern.
+
+**Components:**
+1. **Interfaces:**
+   - `PlanObserver`: Interface with `update(User user, PlanType oldPlan, PlanType newPlan)`
+   - `Subject` (optional, can be implicit in User): Methods to `addObserver`, `removeObserver`, `notifyObservers`.
+
+2. **Concrete Observers:**
+   - `EmailNotifier`: Prints simulating an email notification.
+   - `ActivityLogger`: Logs the plan change event.
+
+3. **Modifications to `User.java`:**
+   - Add list of observers: `List<PlanObserver> observers`
+   - Implement `addObserver(PlanObserver o)` and `removeObserver(PlanObserver o)`
+   - Modify `setSubscription(Subscription newSubscription)` to:
+     - Capture `oldPlan = this.subscription.getType()`
+     - Update subscription
+     - Call `notifyObservers(this, oldPlan, newSubscription.getType())`
+
+4. **Integration:**
+   - In `UserManagementController.createUser`, attach default observers (`EmailNotifier`, `ActivityLogger`) to the new user.
+   - Ideally, when loading users from CSV (Bonus 2), we also attach these observers.
+
+#### Task B1.1: Create `PlanObserver.java`
+**File:** `src/main/java/com/streaming/observer/PlanObserver.java`
+```java
+public interface PlanObserver {
+    void update(User user, PlanType oldPlan, PlanType newPlan);
+}
+```
+
+#### Task B1.2: Implement `EmailNotifier.java`
+**File:** `src/main/java/com/streaming/observer/EmailNotifier.java`
+- Prints: "Envoi d'un email à [email]: Votre plan a changé de [old] à [new]."
+
+#### Task B1.3: Update `User.java` (Subject)
+- Add `List<PlanObserver> observers = new ArrayList<>();`
+- Add `addObserver`, `removeObserver`
+- Update `setSubscription`:
+  ```java
+  public void setSubscription(Subscription newSubscription) {
+      PlanType oldType = (this.subscription != null) ? this.subscription.getType() : null;
+      this.subscription = newSubscription;
+      notifyObservers(oldType, newSubscription.getType());
+  }
+  ```
+
+#### Task B1.4: Update `UserManagementController`
+- In `createUser`, attach `new EmailNotifier()` to the created user.
+
+---
 
 ### Bonus 2: CSV Persistence
-- Modify `UserRepository` to read/write from `users.csv`
-- Load users on startup, save on changes
+**Goal:** Persist user data to a CSV file to survive application restarts.
+
+**Format:** `users.csv`
+```csv
+id;email;planType
+u1;alice@example.com;PREMIUM
+u2;bob@mail.com;FREE
+```
+
+#### Task B2.1: Update `UserRepository.java`
+- Add `private static final String CSV_FILE = "users.csv";`
+- **Load on Startup:** In constructor, check if file exists. If so, read line by line.
+  - Parse `id`, `email`, `planType` (String).
+  - Use `SubscriptionFactory.create(PlanType.valueOf(planStr))` to get subscription.
+  - Create `User` object.
+  - **Important:** Attach default Observers (from Bonus 1) here too!
+  - Put into `users` map.
+- **Save on Change:**
+  - Create helper `private void saveToCsv()`
+  - Iterate `users.values()`, write line: `id + ";" + email + ";" + subscription.getType()`
+  - Call `saveToCsv()` at the end of `save(User user)` method.
+  - **Note:** Since `changePlan` modifies the user in memory, we need to ensure the repository is updated.
+    - `UserManagementController.changePlan` calls `user.setSubscription`.
+    - `UserRepository` might need an `update(User)` method to trigger the CSV save?
+    - OR `UserManagementController` calls `userRepo.save(user)` after modifying it. (Current `save` is `put` which overwrites, so that works, just need to make sure `save` calls `saveToCsv`).
+
+#### Task B2.2: Verify via Main
+- Run app, create user, exit.
+- Restart app, check if user exists.
+
