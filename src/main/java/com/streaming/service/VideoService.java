@@ -6,6 +6,9 @@ import com.streaming.repository.VideoRepository;
 
 import java.util.List;
 
+import org.springframework.stereotype.Service;
+
+@Service
 public class VideoService {
     private final VideoRepository videoRepository;
     

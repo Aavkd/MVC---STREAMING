@@ -1,11 +1,15 @@
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\controller\RestVideoController.java
 D:\Documents\Cours POO\TP5\src\main\java\com\streaming\exception\UserAlreadyExistsException.java
 D:\Documents\Cours POO\TP5\src\main\java\com\streaming\exception\UserNotFoundException.java
 D:\Documents\Cours POO\TP5\src\main\java\com\streaming\controller\UserManagementController.java
 D:\Documents\Cours POO\TP5\src\main\java\com\streaming\model\Subscription.java
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\controller\RestUserController.java
 D:\Documents\Cours POO\TP5\src\main\java\com\streaming\model\BasicPlan.java
 D:\Documents\Cours POO\TP5\src\main\java\com\streaming\model\FreePlan.java
 D:\Documents\Cours POO\TP5\src\main\java\com\streaming\Main.java
 D:\Documents\Cours POO\TP5\src\main\java\com\streaming\model\User.java
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\StreamingApplication.java
+D:\Documents\Cours POO\TP5\src\main\java\com\streaming\config\WebConfig.java
 D:\Documents\Cours POO\TP5\src\main\java\com\streaming\model\PremiumPlan.java
 D:\Documents\Cours POO\TP5\src\main\java\com\streaming\controller\StreamingController.java
 D:\Documents\Cours POO\TP5\src\main\java\com\streaming\service\VideoService.java

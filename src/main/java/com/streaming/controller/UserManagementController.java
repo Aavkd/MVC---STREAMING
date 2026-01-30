@@ -6,6 +6,9 @@ import com.streaming.model.Subscription;
 import com.streaming.model.User;
 import com.streaming.repository.UserRepository;
 
+import org.springframework.stereotype.Service;
+
+@Service
 public class UserManagementController {
     private final UserRepository userRepository;
     
